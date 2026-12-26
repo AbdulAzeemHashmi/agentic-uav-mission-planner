@@ -37,10 +37,6 @@ init_db()
 
 
 # Session state defaults (prevent reload reset)
-# Theme persistence: read from query params first, fall back to session state
-_qp_theme = st.query_params.get("theme", None)
-if "theme" not in st.session_state:
-    st.session_state.theme = "Dark" if _qp_theme != "Light" else "Light"
 if "sidebar_open" not in st.session_state:
     st.session_state.sidebar_open = True
 
@@ -98,39 +94,30 @@ if st.session_state.current_page not in pages:
     st.session_state.current_page = "Home"
 
 # ================================================================
-# DEFINE THEME TOKENS - ENHANCED VISUAL HIERARCHY
+# DEFINE UI COLOR TOKENS (UNIFIED LIGHT PALETTE)
 # ================================================================
-# The key fix: Page background, sidebar, and boxes now have DIFFERENT colors
-# This creates depth and visual separation between UI layers
+#   page_bg    #FFFFFF  pure white      (main canvas & remaining area)
+#   sidebar_bg #E5E7EB  neutral grey    (side panel)
+#   box_bg     #F8F9FA  off-white       (cards, metrics, inputs, alerts)
+#   text       #000000  black           (all text)
+#   map        CARTO Dark Matter        (map color preserved)
+page_bg        = "#FFFFFF"
+sidebar_bg     = "#E5E7EB"
+box_bg         = "#F8F9FA"
 
-is_dark = (st.session_state.theme == "Dark")
-
-# ── DARK MODE 3-layer separation ────────────────────────────────────────
-#   page_bg    #08080F  near-black canvas  (deepest)
-#   sidebar_bg #1E2248  bold blue-navy     (clearly brighter/different)
-#   box_bg     #2A2A52  elevated slate     (lightest of the three)
-# ── LIGHT MODE 3-layer separation ───────────────────────────────────────
-#   page_bg    #EEF1F8  soft silver-white  (main canvas)
-#   sidebar_bg #162152  deep indigo panel  (maximum contrast vs page)
-#   box_bg     #FFFFFF  pure white         (cards float above canvas)
-# ── Sidebar text is ALWAYS light since sidebar is always dark in both modes
-page_bg        = "#08080F" if is_dark else "#EEF1F8"      # Near-black   / Soft silver-white
-sidebar_bg     = "#1E2248" if is_dark else "#162152"      # Blue-navy    / Deep indigo
-box_bg         = "#2A2A52" if is_dark else "#FFFFFF"      # Elev. slate  / Pure white
-
-page_text      = "#DDE2F0" if is_dark else "#1A1A2E"
-box_text       = "#DDE2F0" if is_dark else "#1A1A2E"
-sidebar_text   = "#D0D8F0"                               # Always light — sidebar is always dark
-sidebar_border = "#2E3468" if is_dark else "#253070"
-btn_bg         = "#16183A" if is_dark else "#1E2A6A"
-btn_border     = "#383E70" if is_dark else "#2E4090"
-border_col     = "#383E70" if is_dark else "#CBD5E1"
-th_bg          = "#28285A" if is_dark else "#F1F5F9"
-caption_col    = "#8890AA" if is_dark else "#64748B"
-map_bg_col     = "#08080F" if is_dark else "#EEF1F8"
-map_badge_text = "CARTO Dark Matter (Dark Map)" if is_dark else "CARTO Positron (Light Map)"
-map_badge_bg   = "#1E2248" if is_dark else "#F1F5F9"
-map_badge_fg   = "#D0D8F0" if is_dark else "#1A1A2E"
+page_text      = "#000000"
+box_text       = "#000000"
+sidebar_text   = "#000000"
+sidebar_border = "#D1D5DB"
+btn_bg         = "#F8F9FA"
+btn_border     = "#D1D5DB"
+border_col     = "#D1D5DB"
+th_bg          = "#EFEFEF"
+caption_col    = "#000000"
+map_bg_col     = "#08080F"
+map_badge_text = "CARTO Dark Matter (Dark Map)"
+map_badge_bg   = "#1E2248"
+map_badge_fg   = "#FFFFFF"
 
 # ================================================================
 # UPDATED CSS WITH VISUAL HIERARCHY - DIFFERENT BACKGROUNDS FOR EACH LAYER
@@ -169,10 +156,7 @@ st.markdown(f"""
         color: {page_text} !important;
         font-family: 'Segoe UI', system-ui, -apple-system, sans-serif !important;
         min-height: 100vh !important;
-        background-image: 
-            radial-gradient(circle at 20% 50%, rgba(0,114,255,0.03) 0%, transparent 50%),
-            radial-gradient(circle at 80% 20%, rgba(0,198,255,0.02) 0%, transparent 50%) !important;
-        background-attachment: fixed !important;
+        background-image: none !important;
     }}
 
     /* ================================================================
@@ -217,19 +201,13 @@ st.markdown(f"""
     }}
 
     /* ================================================================
-       SIDEBAR — Always a dark branded panel in BOTH modes
-       Dark mode : #1E2248 blue-navy  vs page #08080F near-black   → big jump
-       Light mode: #162152 deep indigo vs page #EEF1F8 silver-white → maximum contrast
+       SIDEBAR — Grey panel with black text
        ================================================================ */
 
     section[data-testid="stSidebar"] {{
-        background: linear-gradient(
-            160deg,
-            {sidebar_bg} 0%,
-            {'#141640' if is_dark else '#0F1A42'} 100%
-        ) !important;
-        border-right: 2px solid {sidebar_border} !important;
-        box-shadow: 8px 0 40px rgba(0,0,0,{0.60 if is_dark else 0.45}) !important;
+        background: {sidebar_bg} !important;
+        border-right: 1px solid {sidebar_border} !important;
+        box-shadow: 4px 0 16px rgba(0,0,0,0.08) !important;
         position: relative !important;
         z-index: 100 !important;
     }}
@@ -288,11 +266,12 @@ st.markdown(f"""
     }}
 
 
-    /* Sidebar Navigation Buttons - always on dark sidebar */
+    /* Sidebar Navigation Buttons - off-white with black text */
     section[data-testid="stSidebar"] div.stButton > button {{
-        background-color: rgba(255,255,255,0.06) !important;
-        color: #C8D4EE !important;
-        border: 1px solid rgba(255,255,255,0.10) !important;
+        background-color: {box_bg} !important;
+        color: #000000 !important;
+        -webkit-text-fill-color: #000000 !important;
+        border: 1px solid {sidebar_border} !important;
         border-radius: var(--radius-sm) !important;
         font-size: 0.9rem !important;
         font-weight: 600 !important;
@@ -300,42 +279,42 @@ st.markdown(f"""
         margin-bottom: 0.25rem !important;
         transition: all 0.2s ease-in-out !important;
         width: 100% !important;
-        box-shadow: 0 2px 4px rgba(0,0,0,0.18) !important;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.06) !important;
     }}
     section[data-testid="stSidebar"] div.stButton > button:hover {{
-        background: linear-gradient(135deg, #00C6FF 0%, #0072FF 100%) !important;
-        color: #FFFFFF !important;
-        border-color: #0072FF !important;
+        background: #D1D5DB !important;
+        color: #000000 !important;
+        -webkit-text-fill-color: #000000 !important;
+        border-color: #9CA3AF !important;
         transform: translateX(3px);
-        box-shadow: 0 4px 14px rgba(0,114,255,0.35) !important;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.10) !important;
     }}
 
-    /* Sidebar Section Headers - visible on dark panel */
+    /* Sidebar Section Headers */
     .sidebar-section-label {{
         font-size: 0.7rem;
         font-weight: 700;
         letter-spacing: 0.08em;
         text-transform: uppercase;
-        color: rgba(200,212,238,0.55);
+        color: #000000;
         padding: 0.3rem 0 0.25rem 0.25rem;
-        border-bottom: 1px solid rgba(255,255,255,0.08);
+        border-bottom: 1px solid #CBD5E1;
         margin-bottom: 0.5rem;
     }}
 
     /* ================================================================
-       BRANDING CARD - Enhanced with gradient and glow
+       BRANDING CARD - Off-white box with black text
        ================================================================ */
 
     .app-branding-card {{
-        background: {'linear-gradient(135deg, #1A1E40 0%, #141840 60%, #101535 100%)' if is_dark else 'linear-gradient(135deg, #FFFFFF 0%, #F5F7FF 100%)'};
-        border: 1px solid {'rgba(0,114,255,0.35)' if is_dark else 'rgba(0,114,255,0.18)'};
-        border-top: 3px solid transparent;
-        border-image: linear-gradient(90deg, #00C6FF, #0072FF) 1;
+        background: {box_bg};
+        border: 1px solid {border_col};
+        border-top: 3px solid #0072FF;
         border-radius: var(--radius-xl);
         padding: var(--spacing-lg) var(--spacing-xl);
         margin: 0 0 1rem 0;
 
-        box-shadow: {'0 0 0 1px rgba(0,114,255,0.15), 0 18px 48px rgba(0,0,0,0.55), 0 0 40px rgba(0,100,255,0.08)' if is_dark else '0 4px 24px rgba(0,0,0,0.10), 0 1px 4px rgba(0,0,0,0.06)'};
+        box-shadow: 0 4px 16px rgba(0,0,0,0.06);
         animation: fadeInUp 0.42s cubic-bezier(.2,.9,.3,1);
         transition: transform 0.22s ease, box-shadow 0.22s ease;
         position: relative;
@@ -348,12 +327,12 @@ st.markdown(f"""
         left: -50%;
         width: 200%;
         height: 200%;
-        background: {'radial-gradient(circle at 70% 30%, rgba(0,198,255,0.07), transparent 60%)' if is_dark else 'radial-gradient(circle at 70% 30%, rgba(0,114,255,0.04), transparent 60%)'};
+        background: none;
         pointer-events: none;
     }}
     .app-branding-card:hover {{
-        transform: translateY(-3px);
-        box-shadow: {'0 0 0 1px rgba(0,198,255,0.25), 0 26px 68px rgba(0,0,0,0.65), 0 0 60px rgba(0,150,255,0.12)' if is_dark else '0 8px 32px rgba(0,0,0,0.15)'};
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(0,0,0,0.10);
     }}
 
     .app-branding-kicker {{
@@ -361,7 +340,7 @@ st.markdown(f"""
         font-weight: 700;
         letter-spacing: 0.08em;
         text-transform: uppercase;
-        color: #00C6FF;
+        color: #000000;
         margin-bottom: 0.35rem;
         position: relative;
         z-index: 1;
@@ -402,18 +381,18 @@ st.markdown(f"""
     div[data-testid="stMetric"],
     [data-testid="stMetric"] {{
         background: {box_bg} !important;
-        border: 1px solid rgba(0,114,255,0.10) !important;
+        border: 1px solid {border_col} !important;
         padding: 0.75rem 1rem !important;
         border-radius: var(--radius-md) !important;
-        box-shadow: 0 4px 16px rgba(0,0,0,{0.3 if is_dark else 0.08}) !important;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.06) !important;
         overflow: hidden !important;
         min-width: 0 !important;
         position: relative !important;
         transition: transform 0.25s ease, box-shadow 0.25s ease !important;
     }}
     div[data-testid="stMetric"]:hover {{
-        transform: translateY(-3px);
-        box-shadow: 0 8px 28px rgba(0,0,0,{0.4 if is_dark else 0.14}) !important;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(0,0,0,0.10) !important;
     }}
     /* Accent bar on top of metrics */
     div[data-testid="stMetric"]::before {{
@@ -441,10 +420,9 @@ st.markdown(f"""
         font-weight: 800 !important;
         line-height: 1.3 !important;
         letter-spacing: -0.01em !important;
-        background: linear-gradient(135deg, #00C6FF 0%, #0072FF 100%);
-        -webkit-background-clip: text !important;
-        -webkit-text-fill-color: transparent !important;
-        background-clip: text !important;
+        color: #000000 !important;
+        -webkit-text-fill-color: #000000 !important;
+        background: none !important;
     }}
     [data-testid="stMetricLabel"] {{
         font-size: 0.78rem !important;
@@ -461,11 +439,11 @@ st.markdown(f"""
 
     .uav-card {{
         background: {box_bg} !important;
-        border: 1px solid rgba(255,255,255,0.06) !important;
+        border: 1px solid {border_col} !important;
         border-radius: var(--radius-xl) !important;
         padding: var(--spacing-lg) var(--spacing-xl);
         margin-bottom: 1rem !important;
-        box-shadow: 0 8px 32px rgba(0,0,0,{0.3 if is_dark else 0.10}) !important;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.06) !important;
         color: {box_text} !important;
         transition: transform 0.25s ease, box-shadow 0.25s ease !important;
         word-break: break-word !important;
@@ -476,7 +454,7 @@ st.markdown(f"""
     }}
     .uav-card:hover {{
         transform: translateY(-2px);
-        box-shadow: 0 16px 48px rgba(0,0,0,{0.4 if is_dark else 0.16}) !important;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.10) !important;
     }}
     .uav-card *,
     .uav-card-title,
@@ -542,21 +520,24 @@ st.markdown(f"""
 
     /* Primary Action Buttons */
     div.stButton > button {{
-        background: linear-gradient(135deg, #00C6FF 0%, #0072FF 100%) !important;
-        color: #FFFFFF !important;
-        border: none !important;
+        background: {box_bg} !important;
+        color: #000000 !important;
+        -webkit-text-fill-color: #000000 !important;
+        border: 1px solid #9CA3AF !important;
         padding: 0.6rem 1.5rem !important;
         border-radius: var(--radius-sm) !important;
         font-weight: 700 !important;
         font-size: 0.9rem !important;
-        box-shadow: 0 4px 16px rgba(0,198,255,0.25) !important;
-        transition: all 0.25s ease-in-out !important;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.06) !important;
+        transition: all 0.2s ease-in-out !important;
         min-height: 44px !important;
     }}
     div.stButton > button:hover {{
-        box-shadow: 0 6px 28px rgba(0,198,255,0.4) !important;
-        transform: translateY(-2px);
-        background: linear-gradient(135deg, #00D4FF 0%, #0084FF 100%) !important;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.12) !important;
+        transform: translateY(-1px);
+        background: #E5E7EB !important;
+        border-color: #6B7280 !important;
+        color: #000000 !important;
     }}
 
     /* Secondary Buttons */
@@ -592,10 +573,10 @@ st.markdown(f"""
     }}
     div.stDownloadButton > button:hover,
     [data-testid="stDownloadButton"] > button:hover {{
-        background: linear-gradient(135deg, #0072FF 0%, #0052CC 100%) !important;
-        color: #FFFFFF !important;
-        box-shadow: 0 4px 16px rgba(0,114,255,0.3) !important;
-        transform: translateY(-2px);
+        background: #E5E7EB !important;
+        color: #000000 !important;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.10) !important;
+        transform: translateY(-1px);
         border-color: #0072FF !important;
     }}
 
@@ -609,7 +590,7 @@ st.markdown(f"""
     input {{
         background: {box_bg} !important;
         color: {box_text} !important;
-        border: 1px solid rgba(255,255,255,0.08) !important;
+        border: 1px solid {border_col} !important;
         border-radius: var(--radius-sm) !important;
         transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
         box-shadow: inset 0 1px 3px rgba(0,0,0,0.04) !important;
@@ -831,7 +812,7 @@ st.markdown(f"""
         font-weight: 600 !important;
     }}
 
-    /* Sidebar radio — sidebar is ALWAYS dark, so force light text */
+    /* Sidebar radio — grey sidebar with black text */
     section[data-testid="stSidebar"] div[data-testid="stRadio"] label,
     section[data-testid="stSidebar"] div[data-testid="stRadio"] label span,
     section[data-testid="stSidebar"] div[data-testid="stRadio"] label p,
@@ -839,14 +820,13 @@ st.markdown(f"""
     section[data-testid="stSidebar"] div[data-testid="stRadio"] p,
     section[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p,
     section[data-testid="stSidebar"] [data-testid="stWidgetLabel"] span {{
-        color: #D0D8F0 !important;
-        -webkit-text-fill-color: #D0D8F0 !important;
+        color: #000000 !important;
+        -webkit-text-fill-color: #000000 !important;
         font-weight: 600 !important;
     }}
-    /* Radio circle/dot color on dark sidebar */
     section[data-testid="stSidebar"] div[data-testid="stRadio"] [data-testid="stMarkdownContainer"] p {{
-        color: #D0D8F0 !important;
-        -webkit-text-fill-color: #D0D8F0 !important;
+        color: #000000 !important;
+        -webkit-text-fill-color: #000000 !important;
     }}
 
     /* ================================================================
