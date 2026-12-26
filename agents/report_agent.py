@@ -5,11 +5,11 @@ def generate_mission_summary_html(
     mission: Dict[str, Any],
     waypoints: List[Dict[str, Any]],
     safety_checks: List[Dict[str, Any]],
-    theme: str = "Dark"
+    theme: str = "Light"
 ) -> str:
     """
     Generates an HTML snippet summarizing mission parameters, waypoint totals,
-    flight metrics, and safety checklist, responding dynamically to Light or Dark mode.
+    flight metrics, and safety checklist using off-white boxes and black text.
     """
     # Flight metrics
     total_waypoints = len(waypoints)
@@ -24,67 +24,34 @@ def generate_mission_summary_html(
     is_safe = (status == "Safe")
     failed_checks = [c for c in safety_checks if c["result"] != "Pass"]
 
-    is_dark_mode = (theme == "Dark")
+    # Unified off-white boxes with black text
+    outer_bg       = "#F8F9FA"
+    outer_border   = "1px solid #D1D5DB"
+    outer_shadow   = "0 4px 16px rgba(0, 0, 0, 0.06)"
+    title_text     = "#000000"
 
-    if is_dark_mode:
-        # Dark mode color tokens: stark visual contrast between dark outer card and bright elevated metric boxes
-        outer_bg       = "linear-gradient(135deg, #0F122B 0%, #0A0D22 100%)"
-        outer_border   = "1px solid rgba(0, 114, 255, 0.32)"
-        outer_shadow   = "0 12px 40px rgba(0, 0, 0, 0.55)"
-        title_text     = "#F8FAFC"
+    metric_bg      = "#FFFFFF"
+    metric_border  = "1px solid #D1D5DB"
+    metric_accent  = "#0072FF"
+    metric_label   = "#000000"
+    metric_val     = "#000000"
+    metric_shadow  = "0 2px 6px rgba(0, 0, 0, 0.05)"
 
-        # Vibrant elevated medium slate-blue metric cards (#262E67 -> #1D2352)
-        metric_bg      = "linear-gradient(135deg, #262E67 0%, #1D2352 100%)"
-        metric_border  = "1px solid rgba(0, 198, 255, 0.35)"
-        metric_accent  = "#00C6FF"
-        metric_label   = "#C7D2FE"
-        metric_val     = "#FFFFFF"
-        metric_shadow  = "0 4px 18px rgba(0, 0, 0, 0.40)"
+    th_bg          = "#EFEFEF"
+    th_text        = "#000000"
+    table_border   = "1px solid #D1D5DB"
+    row_pass_bg    = "#FFFFFF"
+    row_pass_text  = "#000000"
+    row_fail_bg    = "#FEF2F2"
+    row_fail_text  = "#000000"
 
-        th_bg          = "#1E2556"
-        th_text        = "#A5B4FC"
-        table_border   = "1px solid rgba(255, 255, 255, 0.12)"
-        row_pass_bg    = "#0F122B"
-        row_pass_text  = "#E2E8F0"
-        row_fail_bg    = "#3A1620"
-        row_fail_text  = "#FCA5A5"
+    badge_bg       = "#D1FAE5" if is_safe else "#FEE2E2"
+    badge_fg       = "#000000"
+    badge_br       = "#10B981" if is_safe else "#EF4444"
 
-        badge_bg       = "rgba(16, 185, 129, 0.22)" if is_safe else "rgba(239, 68, 68, 0.22)"
-        badge_fg       = "#34D399" if is_safe else "#FCA5A5"
-        badge_br       = "#10B981" if is_safe else "#EF4444"
-
-        notice_bg      = "rgba(16, 185, 129, 0.14)" if is_safe else "rgba(239, 68, 68, 0.14)"
-        notice_fg      = "#34D399" if is_safe else "#FCA5A5"
-        notice_br      = "rgba(16, 185, 129, 0.40)" if is_safe else "rgba(239, 68, 68, 0.40)"
-    else:
-        # Light mode color tokens: soft indigo-slate metric cards contrasting against pure white outer card
-        outer_bg       = "#FFFFFF"
-        outer_border   = "1px solid #CBD5E1"
-        outer_shadow   = "0 8px 24px rgba(0, 0, 0, 0.08)"
-        title_text     = "#0F172A"
-
-        metric_bg      = "linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 100%)"
-        metric_border  = "1px solid #C7D2FE"
-        metric_accent  = "#0072FF"
-        metric_label   = "#3730A3"
-        metric_val     = "#1E1B4B"
-        metric_shadow  = "0 3px 10px rgba(0, 114, 255, 0.08)"
-
-        th_bg          = "#F1F5F9"
-        th_text        = "#334155"
-        table_border   = "1px solid #E2E8F0"
-        row_pass_bg    = "#FFFFFF"
-        row_pass_text  = "#1E293B"
-        row_fail_bg    = "#FEF2F2"
-        row_fail_text  = "#991B1B"
-
-        badge_bg       = "#D1FAE5" if is_safe else "#FEE2E2"
-        badge_fg       = "#065F46" if is_safe else "#991B1B"
-        badge_br       = "#10B981" if is_safe else "#EF4444"
-
-        notice_bg      = "#ECFDF5" if is_safe else "#FEF2F2"
-        notice_fg      = "#065F46" if is_safe else "#991B1B"
-        notice_br      = "#A7F3D0" if is_safe else "#FCA5A5"
+    notice_bg      = "#ECFDF5" if is_safe else "#FEF2F2"
+    notice_fg      = "#000000"
+    notice_br      = "#A7F3D0" if is_safe else "#FCA5A5"
 
     badge_text = "SAFE" if is_safe else "NEEDS REVISION"
     mission_title = str(mission.get('mission_name', 'UAV Mission Plan'))

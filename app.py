@@ -37,8 +37,6 @@ init_db()
 
 
 # Session state defaults (prevent reload reset)
-if "sidebar_open" not in st.session_state:
-    st.session_state.sidebar_open = True
 
 if "mission_name" not in st.session_state:
     st.session_state.mission_name = "FAST Surveillance"
@@ -909,31 +907,18 @@ st.markdown(f"""
 # Sidebar Navigation Header
 st.sidebar.title("🛩️ UAV Mission Planner")
 st.sidebar.caption("Agentic AI Airspace Planner & Auditor")
-st.sidebar.markdown("<hr style='border:1px solid #22223A;margin:0.4rem 0 0.8rem 0'>", unsafe_allow_html=True)
-
-# Mode Toggle Radio Control
-theme_mode = st.sidebar.radio(
-    "🎨 Display Mode",
-    ["Dark Mode", "Light Mode"],
-    index=0 if st.session_state.theme == "Dark" else 1,
-    key="theme_toggle_radio"
-)
-new_theme = "Dark" if "Dark" in theme_mode else "Light"
-if new_theme != st.session_state.theme:
-    st.session_state.theme = new_theme
-    st.query_params["theme"] = new_theme
-    st.rerun()
+st.sidebar.markdown("<hr style='border:1px solid #CBD5E1;margin:0.4rem 0 0.8rem 0'>", unsafe_allow_html=True)
 
 # Gemini API availability notice
 if not GENAI_AVAILABLE:
     st.sidebar.markdown(
-        "<div style='background:#3A1A10;border:1px solid #C05621;border-radius:6px;"
-        "padding:6px 10px;font-size:0.75rem;color:#FBD38D;margin-bottom:0.5rem'>"
+        "<div style='background:#FEF3C7;border:1px solid #F59E0B;border-radius:6px;"
+        "padding:6px 10px;font-size:0.75rem;color:#000000;margin-bottom:0.5rem'>"
         "⚠️ <b>Gemini AI unavailable</b> - using regex fallback.</div>",
         unsafe_allow_html=True
     )
 
-st.sidebar.markdown("<hr style='border:1px solid #22223A;margin:0.6rem 0'>", unsafe_allow_html=True)
+st.sidebar.markdown("<hr style='border:1px solid #CBD5E1;margin:0.6rem 0'>", unsafe_allow_html=True)
 
 # Grouped navigation with distinct icons
 PLANNING_PAGES = {
@@ -969,33 +954,17 @@ for page, icon in SAFETY_PAGES.items():
     if st.sidebar.button(label, use_container_width=True, key=f"nav_{page}"):
         st.session_state.current_page = page
 
-st.sidebar.markdown("<hr style='border:1px solid #22223A;margin:1rem 0'>", unsafe_allow_html=True)
+st.sidebar.markdown("<hr style='border:1px solid #CBD5E1;margin:1rem 0'>", unsafe_allow_html=True)
 st.sidebar.markdown(f"<div style='font-size:0.78rem;color:{sidebar_text};opacity:1;text-align:center;padding:0.3rem 0;font-weight:600'>💡 Powered by Google Gemini AI</div>", unsafe_allow_html=True)
 
-# Hide or show sidebar via CSS based on session state
-if not st.session_state.sidebar_open:
-    st.markdown("""
-        <style>
-        section[data-testid="stSidebar"] {
-            display: none !important;
-        }
-        </style>
-    """, unsafe_allow_html=True)
-
-col_branding, col_toggle = st.columns([12, 1])
-with col_branding:
-    st.markdown(f"""
-        <div class="app-branding-card">
-            <div class="app-branding-kicker">🛩️ UAV Mission Planner</div>
-            <div class="app-branding-title">Agentic AI Airspace Planner and Auditor</div>
-            <div class="app-branding-subtitle">Mission planning, safety validation, and live route auditing in one place</div>
-            <div class="app-branding-footer">💡 Powered by Google Gemini AI</div>
-        </div>
-    """, unsafe_allow_html=True)
-with col_toggle:
-    if st.button("☰", key="sidebar_toggle_btn", help="Toggle navigation panel", use_container_width=True):
-        st.session_state.sidebar_open = not st.session_state.sidebar_open
-        st.rerun()
+st.markdown(f"""
+    <div class="app-branding-card">
+        <div class="app-branding-kicker">🛩️ UAV Mission Planner</div>
+        <div class="app-branding-title">Agentic AI Airspace Planner and Auditor</div>
+        <div class="app-branding-subtitle">Mission planning, safety validation, and live route auditing in one place</div>
+        <div class="app-branding-footer">💡 Powered by Google Gemini AI</div>
+    </div>
+""", unsafe_allow_html=True)
 
 # Telemetry HUD metrics bar
 if st.session_state.safety_checks:
@@ -1088,7 +1057,7 @@ with col_left:
                 <div class="uav-card-title">🤖 Option A: Natural Language Request</div>
                 <div style="font-size:0.85rem;color:{box_text};margin-bottom:0.5rem">
                     Enter mission details in plain English and let the AI Agent extract the parameters.
-                    {'<span style="color:#FBD38D;font-size:0.8rem">⚠️ Using regex fallback (Gemini unavailable)</span>' if not GENAI_AVAILABLE else '<span style="color:#68D391;font-size:0.8rem">✅ Gemini AI active</span>'}
+                    {'<span style="color:#B45309;font-size:0.8rem">⚠️ Using regex fallback (Gemini unavailable)</span>' if not GENAI_AVAILABLE else '<span style="color:#047857;font-size:0.8rem">✅ Gemini AI active</span>'}
                 </div>
             </div>
         """, unsafe_allow_html=True)
@@ -1302,7 +1271,7 @@ with col_left:
                 _, bounds = create_mission_map(
                     corrected_wps,
                     (st.session_state.home_lat, st.session_state.home_lon),
-                    dark_map=is_dark
+                    dark_map=True
                 )
                 st.session_state.map_bounds = bounds
                 status_box.update(label="✅ Trajectory and safety audit complete!", state="complete")
@@ -1352,7 +1321,7 @@ with col_left:
                 _, bounds = create_mission_map(
                     corrected_wps,
                     (st.session_state.home_lat, st.session_state.home_lon),
-                    dark_map=is_dark
+                    dark_map=True
                 )
                 st.session_state.map_bounds = bounds
                 st.success("✅ Waypoint modifications saved and safety checks updated!")
@@ -1370,8 +1339,7 @@ with col_left:
             summary_html = generate_mission_summary_html(
                 mission_meta_rpt,
                 st.session_state.generated_waypoints,
-                st.session_state.safety_checks,
-                theme=st.session_state.theme
+                st.session_state.safety_checks
             )
             st.markdown(summary_html, unsafe_allow_html=True)
         else:
@@ -1912,7 +1880,7 @@ with col_right:
     m, map_bounds_live = create_mission_map(
         map_waypoints,
         (st.session_state.home_lat, st.session_state.home_lon),
-        dark_map=is_dark
+        dark_map=True
     )
     active_bounds = st.session_state.map_bounds or map_bounds_live
     if active_bounds:
@@ -1923,5 +1891,5 @@ with col_right:
         m,
         use_container_width=True,
         height=620,
-        key=f"gcs_map_{len(map_waypoints)}_{st.session_state.theme}_{st.session_state.get('history_preview_id', 'active')}"
+        key=f"gcs_map_{len(map_waypoints)}_{st.session_state.get('history_preview_id', 'active')}"
     )
