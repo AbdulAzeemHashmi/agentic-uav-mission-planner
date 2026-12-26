@@ -156,8 +156,28 @@ st.markdown(f"""
         background-color: {page_bg} !important;
         color: {page_text} !important;
         font-family: 'Segoe UI', system-ui, -apple-system, sans-serif !important;
-        min-height: 100vh !important;
         background-image: none !important;
+        border: none !important;
+        outline: none !important;
+        box-shadow: none !important;
+    }}
+    .stApp {{
+        min-height: 100vh !important;
+    }}
+    .main:focus,
+    .main:focus-visible,
+    [data-testid="stMain"]:focus,
+    [data-testid="stMain"]:focus-visible,
+    [data-testid="stAppViewContainer"]:focus,
+    [data-testid="stAppViewContainer"]:focus-visible,
+    .block-container,
+    [data-testid="stMainBlockContainer"],
+    [data-testid="stAppViewBlockContainer"],
+    [data-testid="stVerticalBlock"],
+    [data-testid="stVerticalBlockBorderWrapper"] {{
+        border: none !important;
+        outline: none !important;
+        box-shadow: none !important;
     }}
 
     /* ================================================================
