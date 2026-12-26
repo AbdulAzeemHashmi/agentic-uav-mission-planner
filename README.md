@@ -64,94 +64,6 @@ No installation required. The application runs directly in your browser through 
 
 ---
 
-## Demo Gallery
-
-<details open>
-<summary><b>Control Station Overview and Live Airspace Radar</b></summary>
-<br/>
-
-<div align="center">
-  <img src="./screenshots/Screenshot%202026-08-14%20164559.png" width="95%" alt="Ground Control Station Overview"/>
-  <br/>
-  <i>Ground Control Station Overview with telemetry metrics and active safety regulation guidelines.</i>
-</div>
-
-</details>
-
-<details open>
-<summary><b>AI Parameter Extraction and Manual Telemetry Controls</b></summary>
-<br/>
-
-<div align="center">
-  <img src="./screenshots/Screenshot%202026-08-14%20164715.png" width="95%" alt="AI Mission Parameter Input"/>
-  <br/>
-  <i>Natural language request processing powered by Google Gemini AI and live airspace radar integration.</i>
-  <br/><br/>
-  <img src="./screenshots/Screenshot%202026-08-14%20164821.png" width="95%" alt="Manual Parameter Controls"/>
-  <br/>
-  <i>Manual parameter controls for mission name, target altitude, flight duration, and launch coordinates.</i>
-</div>
-
-</details>
-
-<details open>
-<summary><b>Trajectory Generator, Summary Report, and Waypoint Sequence</b></summary>
-<br/>
-
-<div align="center">
-  <img src="./screenshots/Screenshot%202026-08-14%20165516.png" width="95%" alt="Mission Route Planner"/>
-  <br/>
-  <i>Mission Route Planner with active setup, geometry options, and interactive waypoint editor table.</i>
-  <br/><br/>
-  <img src="./screenshots/Screenshot%202026-08-14%20165533.png" width="95%" alt="Mission Summary Report"/>
-  <br/>
-  <i>Mission Summary Report Card with elevated metric boxes and rule compliance checklist.</i>
-  <br/><br/>
-  <img src="./screenshots/Screenshot%202026-08-14%20165626.png" width="95%" alt="Telemetry and Coordinates Control"/>
-  <br/>
-  <i>Telemetry and Coordinates Control displaying flight summary metrics and sequenced waypoint list.</i>
-</div>
-
-</details>
-
-<details open>
-<summary><b>Safety Compliance Auditor and AI Fix Suggestions</b></summary>
-<br/>
-
-<div align="center">
-  <img src="./screenshots/Screenshot%202026-08-14%20165641.png" width="95%" alt="Safety Compliance Auditor"/>
-  <br/>
-  <i>7 Rule Safety Auditor displaying pass status across all airspace regulation checks.</i>
-  <br/><br/>
-  <img src="./screenshots/Screenshot%202026-08-14%20165047.png" width="95%" alt="Correction Suggestions Agent"/>
-  <br/>
-  <i>Correction Suggestions Agent providing automated recovery recommendations for safety violations.</i>
-</div>
-
-</details>
-
-<details open>
-<summary><b>Mission Package Exports and Database History Management</b></summary>
-<br/>
-
-<div align="center">
-  <img src="./screenshots/Screenshot%202026-08-14%20165118.png" width="95%" alt="Export Mission Packages"/>
-  <br/>
-  <i>Export center supporting QGroundControl (.plan), ArduPilot (.waypoints), KML, JSON, CSV, and PDF reports.</i>
-  <br/><br/>
-  <img src="./screenshots/Screenshot%202026-08-14%20165400.png" width="95%" alt="Mission History and Database"/>
-  <br/>
-  <i>SQLite Mission History with search, filter, date range, pagination, and batch export controls.</i>
-  <br/><br/>
-  <img src="./screenshots/Screenshot%202026-08-14%20165159.png" width="95%" alt="Database Record Telemetry"/>
-  <br/>
-  <i>Saved mission record view with telemetry specs, sequence table, preview on map, and quick actions.</i>
-</div>
-
-</details>
-
----
-
 ## How the Agent Chain Works
 
 The application processes user requests through a five agent pipeline.
@@ -271,7 +183,6 @@ agentic-uav-mission-planner/
 ├── data/                    Sample mission templates and waypoint datasets
 ├── docs/                    Project documentation and UAV domain reference guides
 ├── reports/                 Generated mission audit reports and exports
-├── screenshots/             High resolution demonstration screenshots
 ├── tests/                   Automated test suite (pytest / unittest)
 ├── utils/                   Helper utilities for spatial math, exports, and database
 ├── .dockerignore
