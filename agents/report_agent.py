@@ -25,12 +25,12 @@ def generate_mission_summary_html(
     failed_checks = [c for c in safety_checks if c["result"] != "Pass"]
 
     # Unified off-white boxes with black text
-    outer_bg       = "#F8F9FA"
-    outer_border   = "1px solid #D1D5DB"
+    outer_bg       = "#F1F3F5"
+    outer_border   = "1px solid #CBD5E1"
     outer_shadow   = "0 4px 16px rgba(0, 0, 0, 0.06)"
     title_text     = "#000000"
 
-    metric_bg      = "#FFFFFF"
+    metric_bg      = "#F8F9FA"
     metric_border  = "1px solid #D1D5DB"
     metric_accent  = "#0072FF"
     metric_label   = "#000000"

@@ -94,23 +94,23 @@ if st.session_state.current_page not in pages:
 # ================================================================
 # DEFINE UI COLOR TOKENS (UNIFIED LIGHT PALETTE)
 # ================================================================
-#   page_bg    #FFFFFF  pure white      (main canvas & remaining area)
-#   sidebar_bg #E5E7EB  neutral grey    (side panel)
-#   box_bg     #F8F9FA  off-white       (cards, metrics, inputs, alerts)
+#   page_bg    #FFFFFF  pure white      (outside boxes / main canvas)
+#   sidebar_bg #808080  medium grey     (side panel)
+#   box_bg     #F1F3F5  off-white       (inside boxes: cards, metrics, inputs, alerts)
 #   text       #000000  black           (all text)
 #   map        CARTO Dark Matter        (map color preserved)
 page_bg        = "#FFFFFF"
-sidebar_bg     = "#E5E7EB"
-box_bg         = "#F8F9FA"
+sidebar_bg     = "#808080"
+box_bg         = "#F1F3F5"
 
 page_text      = "#000000"
 box_text       = "#000000"
 sidebar_text   = "#000000"
-sidebar_border = "#D1D5DB"
-btn_bg         = "#F8F9FA"
-btn_border     = "#D1D5DB"
-border_col     = "#D1D5DB"
-th_bg          = "#EFEFEF"
+sidebar_border = "#6B7280"
+btn_bg         = "#F1F3F5"
+btn_border     = "#CBD5E1"
+border_col     = "#CBD5E1"
+th_bg          = "#E5E7EB"
 caption_col    = "#000000"
 map_bg_col     = "#08080F"
 map_badge_text = "CARTO Dark Matter (Dark Map)"
@@ -149,7 +149,10 @@ st.markdown(f"""
        PAGE BACKGROUND - Darkest in Dark Mode, Lightest gray in Light Mode
        ================================================================ */
 
-    body, .stApp {{
+    html, body, .stApp,
+    [data-testid="stAppViewContainer"],
+    [data-testid="stMain"],
+    .main {{
         background-color: {page_bg} !important;
         color: {page_text} !important;
         font-family: 'Segoe UI', system-ui, -apple-system, sans-serif !important;
@@ -907,7 +910,6 @@ st.markdown(f"""
 # Sidebar Navigation Header
 st.sidebar.title("🛩️ UAV Mission Planner")
 st.sidebar.caption("Agentic AI Airspace Planner & Auditor")
-st.sidebar.markdown("<hr style='border:1px solid #CBD5E1;margin:0.4rem 0 0.8rem 0'>", unsafe_allow_html=True)
 
 # Gemini API availability notice
 if not GENAI_AVAILABLE:
@@ -917,8 +919,6 @@ if not GENAI_AVAILABLE:
         "⚠️ <b>Gemini AI unavailable</b> - using regex fallback.</div>",
         unsafe_allow_html=True
     )
-
-st.sidebar.markdown("<hr style='border:1px solid #CBD5E1;margin:0.6rem 0'>", unsafe_allow_html=True)
 
 # Grouped navigation with distinct icons
 PLANNING_PAGES = {
